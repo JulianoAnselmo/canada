@@ -435,20 +435,6 @@
   font-size: var(--text-base);
 }
 
-@media (max-width: 480px) {
-  .catalog-toolbar {
-    flex-direction: column;
-  }
-
-  .catalog-search {
-    max-width: 100%;
-  }
-
-  .catalog-sort {
-    width: 100%;
-  }
-}
-
 /* ---- Category Filter / Pills ---- */
 .filter {
   display: flex;
@@ -1050,17 +1036,6 @@
   color: var(--color-gray-600);
 }
 
-@media (max-width: 768px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .back-to-top {
-    bottom: calc(var(--space-lg) + 66px);
-    right: var(--space-lg);
-  }
-}
-
 /* ---- WhatsApp Tooltip ---- */
 .whatsapp-float::after {
   content: 'Fale conosco';
@@ -1117,36 +1092,6 @@
 @keyframes skeleton-shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
-}
-
-@media (max-width: 768px) {
-  .product-skeleton { grid-template-columns: 1fr; }
-}
-
-/* ---- Cart Responsive ---- */
-@media (max-width: 768px) {
-  .cart-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .cart-sidebar__card {
-    position: static;
-  }
-
-  .cart-item {
-    flex-wrap: wrap;
-    gap: var(--space-md);
-  }
-
-  .cart-item__price {
-    min-width: auto;
-  }
-
-  .cart-notification {
-    left: var(--space-md);
-    right: var(--space-md);
-    bottom: var(--space-md);
-  }
 }
 
 /* ---- Testimonials ---- */
@@ -1223,12 +1168,6 @@
   color: var(--color-gray-400);
 }
 
-@media (max-width: 768px) {
-  .testimonials {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ---- WhatsApp Floating Button ---- */
 .whatsapp-float {
   position: fixed;
@@ -1256,20 +1195,6 @@
 .whatsapp-float svg {
   width: 28px;
   height: 28px;
-}
-
-@media (max-width: 768px) {
-  .whatsapp-float {
-    bottom: var(--space-lg);
-    right: var(--space-lg);
-    width: 52px;
-    height: 52px;
-  }
-
-  .whatsapp-float svg {
-    width: 26px;
-    height: 26px;
-  }
 }
 
 /* ---- Breadcrumb ---- */
@@ -1529,8 +1454,106 @@
   padding: var(--space-5xl) 0;
 }
 
-/* ---- Responsive Components ---- */
+/* ============================================
+   RESPONSIVE — All Components
+   ============================================ */
+
+/* -- Tablet landscape (1024px) -- */
+@media (max-width: 1024px) {
+  .hero__visual-graphic {
+    max-width: 360px;
+  }
+
+  .testimonials {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* -- Tablet portrait (768px) -- */
 @media (max-width: 768px) {
+
+  /* Hero */
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+    text-align: center;
+  }
+
+  .hero__content {
+    max-width: 100%;
+  }
+
+  .hero__actions {
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .hero__visual-graphic {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .hero__label {
+    margin-bottom: var(--space-md);
+  }
+
+  /* Steps */
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps::before {
+    display: none;
+  }
+
+  /* Filter pills — horizontal scroll */
+  .filter {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: var(--space-sm);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    gap: var(--space-xs);
+  }
+
+  .filter__pill {
+    flex-shrink: 0;
+    padding: 8px 18px;
+  }
+
+  /* Catalog toolbar */
+  .catalog-toolbar {
+    flex-direction: column;
+  }
+
+  .catalog-search {
+    max-width: 100%;
+  }
+
+  .catalog-sort {
+    width: 100%;
+  }
+
+  /* Testimonials */
+  .testimonials {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  /* Stats */
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+
+  /* Product page */
   .product__layout {
     grid-template-columns: 1fr;
     gap: var(--space-2xl);
@@ -1544,66 +1567,204 @@
     font-size: var(--text-2xl);
   }
 
-  .hero__inner {
+  .product-skeleton {
     grid-template-columns: 1fr;
-    gap: var(--space-3xl);
-    text-align: center;
   }
 
-  .hero__content {
-    max-width: 100%;
+  /* Contact form (inline grid override) */
+  .contato-grid {
+    grid-template-columns: 1fr !important;
   }
 
-  .hero__actions {
-    justify-content: center;
+  /* Cart */
+  .cart-layout {
+    grid-template-columns: 1fr;
   }
 
-  .hero__visual-graphic {
-    max-width: 300px;
-    margin: 0 auto;
+  .cart-sidebar__card {
+    position: static;
   }
 
-  .steps {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .steps::before {
-    display: none;
-  }
-
-  .filter {
-    justify-content: flex-start;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding-bottom: var(--space-sm);
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .filter__pill {
-    flex-shrink: 0;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero {
-    padding: var(--space-3xl) 0;
-  }
-
-  .hero__actions {
-    flex-direction: column;
+  .cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: var(--space-sm) var(--space-md);
     align-items: center;
   }
 
-  .hero__actions .btn {
-    width: 100%;
+  .cart-item__info {
+    grid-column: 1 / -1;
   }
 
-  .steps {
-    grid-template-columns: 1fr;
+  .cart-item__price {
+    min-width: auto;
+    text-align: right;
+  }
+
+  /* Quantity — touch friendly 44px */
+  .quantity-selector__btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .quantity-selector__input {
+    width: 50px;
+    height: 44px;
+  }
+
+  .quantity-selector--sm .quantity-selector__btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .quantity-selector--sm .quantity-selector__input {
+    width: 44px;
+    height: 40px;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 12px 22px;
   }
 
   .btn--lg {
-    padding: 16px 32px;
+    padding: 14px 28px;
+  }
+
+  /* Back to top — avoid overlap with WhatsApp */
+  .back-to-top {
+    bottom: calc(var(--space-lg) + 72px);
+    right: var(--space-lg);
+  }
+
+  /* WhatsApp tooltip — hide on touch */
+  .whatsapp-float::after {
+    display: none;
+  }
+
+  .whatsapp-float {
+    bottom: var(--space-lg);
+    right: var(--space-lg);
+    width: 52px;
+    height: 52px;
+  }
+
+  .whatsapp-float svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Cart notification */
+  .cart-notification {
+    left: var(--space-md);
+    right: var(--space-md);
+    bottom: var(--space-md);
+  }
+
+  /* Header cart */
+  .header__cart {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* -- Phone (480px) -- */
+@media (max-width: 480px) {
+
+  /* Hero */
+  .hero {
+    padding: var(--space-2xl) 0;
+  }
+
+  .hero__visual-graphic {
+    max-width: 200px;
+  }
+
+  .hero__title {
+    font-size: var(--text-2xl);
+  }
+
+  .hero__subtitle {
+    font-size: var(--text-base);
+  }
+
+  .hero__actions .btn {
+    max-width: 100%;
+  }
+
+  /* Steps */
+  .steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  /* Stats */
+  .stats {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .stat__number {
+    font-size: var(--text-3xl);
+  }
+
+  /* Product */
+  .product__name {
+    font-size: var(--text-xl);
+  }
+
+  .product__description {
+    font-size: var(--text-base);
+  }
+
+  .product__layout {
+    gap: var(--space-lg);
+  }
+
+  /* Variants — 2 per row */
+  .product__variants {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .variant {
+    min-width: 0;
+  }
+
+  /* Buttons */
+  .btn--lg {
+    padding: 14px 20px;
     width: 100%;
+    font-size: var(--text-sm);
+  }
+
+  /* Cards */
+  .card {
+    padding: var(--space-lg);
+  }
+
+  .card--differential {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  /* Catalog */
+  .catalog-search__input,
+  .catalog-sort {
+    min-height: 44px;
+  }
+
+  /* Cart */
+  .cart-item {
+    grid-template-columns: 1fr auto;
+  }
+
+  .cart-item__remove {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  /* Section header */
+  .section__subtitle {
+    font-size: var(--text-base);
   }
 }
