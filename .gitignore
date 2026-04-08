@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+.superpowers/
+node_modules/
+.env
+*.log

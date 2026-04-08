@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style">
+  <title>Catálogo de Produtos — Canada Pept</title>
+  <meta name="description" content="Catálogo completo de peptídeos e compostos bioquímicos da Canada Pept. Explore por categoria: controle de peso, metabolismo, regeneração, performance e neuro.">
+  <meta property="og:title" content="Catálogo — Canada Pept">
+  <meta property="og:description" content="Linha completa de peptídeos e compostos bioquímicos com padrão premium.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo">
+        <img src="assets/logo.svg" alt="Canada Pept">
+      </a>
+      <nav class="header__nav">
+        <a href="index.html" class="header__nav-link">Início</a>
+        <a href="catalogo.html" class="header__nav-link">Catálogo</a>
+        <a href="sobre.html" class="header__nav-link">Sobre</a>
+        <a href="contato.html" class="header__nav-link">Contato</a>
+      </nav>
+      <div class="header__actions">
+        <a href="carrinho.html" class="header__cart" aria-label="Carrinho">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.66-7.43H5.12"/></svg>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="contato.html" class="btn btn--primary btn--sm">Fale Conosco</a>
+        <button class="header__menu-toggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav">
+    <a href="index.html" class="mobile-nav__link">Início</a>
+    <a href="catalogo.html" class="mobile-nav__link">Catálogo</a>
+    <a href="sobre.html" class="mobile-nav__link">Sobre</a>
+    <a href="contato.html" class="mobile-nav__link">Contato</a>
+    <a href="contato.html" class="btn btn--primary btn--lg" style="margin-top: auto;">Fale Conosco</a>
+  </div>
+
+  <main class="main">
+
+    <!-- Breadcrumb -->
+    <div class="container" style="padding-top: var(--space-xl);">
+      <nav class="breadcrumb">
+        <a href="index.html" class="breadcrumb__link">Início</a>
+        <span class="breadcrumb__sep">/</span>
+        <span class="breadcrumb__current">Catálogo</span>
+      </nav>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header" style="padding-top: var(--space-xl);">
+      <div class="container">
+        <span class="label label--primary">Produtos</span>
+        <h1 class="page-header__title">Catálogo de Produtos</h1>
+        <p class="page-header__subtitle">Explore nossa linha completa de peptídeos e compostos bioquímicos, organizada por categoria.</p>
+      </div>
+    </div>
+
+    <!-- Catalog -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+
+        <!-- Search + Sort -->
+        <div class="catalog-toolbar">
+          <div class="catalog-search">
+            <svg class="catalog-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="catalog-search__input" type="text" id="catalog-search" placeholder="Buscar produto..." autocomplete="off">
+          </div>
+          <select class="catalog-sort" id="catalog-sort">
+            <option value="default">Ordenar por</option>
+            <option value="name-asc">Nome A-Z</option>
+            <option value="name-desc">Nome Z-A</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+          </select>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter">
+          <button class="filter__pill filter__pill--active" data-category="all">Todos</button>
+          <button class="filter__pill" data-category="peso">Controle de Peso</button>
+          <button class="filter__pill" data-category="metabolismo">Metabolismo</button>
+          <button class="filter__pill" data-category="regeneracao">Regeneração</button>
+          <button class="filter__pill" data-category="gh">GH / Performance</button>
+          <button class="filter__pill" data-category="neuro">Neuro / Foco</button>
+          <button class="filter__pill" data-category="outros">Outros</button>
+        </div>
+
+        <!-- Results count + No results -->
+        <div class="catalog-count" id="catalog-count"></div>
+        <div class="catalog-empty" id="catalog-empty" style="display:none;">
+          <p>Nenhum produto encontrado para esta busca.</p>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid--3">
+
+          <!-- Controle de Peso -->
+          <a href="produto.html?id=semaglutida" class="card card--product" data-category="peso" style="text-decoration:none;">
+            <span class="card__category">Controle de Peso</span>
+            <h3 class="card__title">Semaglutida</h3>
+            <div class="card__variants"><span class="card__variant-pill">5mg</span><span class="card__variant-pill">10mg</span></div>
+            <p class="card__text">Peptídeo de referência para suporte ao gerenciamento de peso corporal.</p>
+            <span class="card__price"><span class="card__price-label">A partir de </span>R$ 600,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=tirzepatida" class="card card--product" data-category="peso" style="text-decoration:none;">
+            <span class="card__category">Controle de Peso</span>
+            <h3 class="card__title">Tirzepatida</h3>
+            <div class="card__variants"><span class="card__variant-pill">10mg</span><span class="card__variant-pill">20mg</span><span class="card__variant-pill">40mg</span><span class="card__variant-pill">60mg</span></div>
+            <p class="card__text">Composto de dupla ação com atuação em receptores GIP e GLP-1.</p>
+            <span class="card__price"><span class="card__price-label">A partir de </span>R$ 410,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=retatrutida" class="card card--product" data-category="peso" style="text-decoration:none;">
+            <span class="card__category">Controle de Peso</span>
+            <h3 class="card__title">Retatrutida</h3>
+            <div class="card__variants"><span class="card__variant-pill">10mg</span><span class="card__variant-pill">20mg</span><span class="card__variant-pill">30mg</span></div>
+            <p class="card__text">Peptídeo de tripla ação para suporte ao controle de composição corporal.</p>
+            <span class="card__price"><span class="card__price-label">A partir de </span>R$ 710,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=aod-9604" class="card card--product" data-category="peso" style="text-decoration:none;">
+            <span class="card__category">Controle de Peso</span>
+            <h3 class="card__title">AOD-9604</h3>
+            <div class="card__variants"><span class="card__variant-pill">5mg</span><span class="card__variant-pill">10mg</span></div>
+            <p class="card__text">Fragmento modificado de GH relacionado ao metabolismo lipídico.</p>
+            <span class="card__price"><span class="card__price-label">A partir de </span>R$ 355,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=frag" class="card card--product" data-category="peso" style="text-decoration:none;">
+            <span class="card__category">Controle de Peso</span>
+            <h3 class="card__title">Frag 176-191</h3>
+            <div class="card__variants"><span class="card__variant-pill">5mg</span><span class="card__variant-pill">10mg</span></div>
+            <p class="card__text">Fragmento peptídico associado ao metabolismo de gordura.</p>
+            <span class="card__price"><span class="card__price-label">A partir de </span>R$ 345,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <!-- Metabolismo / Energia -->
+          <a href="produto.html?id=mots-c" class="card card--product" data-category="metabolismo" style="text-decoration:none;">
+            <span class="card__category">Metabolismo</span>
+            <h3 class="card__title">MOTS-c</h3>
+            <div class="card__variants"><span class="card__variant-pill">10mg</span><span class="card__variant-pill">40mg</span></div>
+            <p class="card__text">Peptídeo mitocondrial associado à regulação metabólica.</p>
+            <span class="card__price"><span class="card__price-label">A partir de </span>R$ 400,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=ss-31" class="card card--product" data-category="metabolismo" style="text-decoration:none;">
+            <span class="card__category">Metabolismo</span>
+            <h3 class="card__title">SS-31 (Elamipretide)</h3>
+            <div class="card__variants"><span class="card__variant-pill">10mg</span></div>
+            <p class="card__text">Peptídeo voltado ao suporte da função mitocondrial.</p>
+            <span class="card__price">R$ 450,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=slu-pp-332" class="card card--product" data-category="metabolismo" style="text-decoration:none;">
+            <span class="card__category">Metabolismo</span>
+            <h3 class="card__title">SLU-PP-332</h3>
+            <div class="card__variants"><span class="card__variant-pill">5mg</span></div>
+            <p class="card__text">Composto de pesquisa associado a vias de exercício mimético.</p>
+            <span class="card__price">R$ 470,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <!-- Regeneração -->
+          <a href="produto.html?id=ghk-cu" class="card card--product" data-category="regeneracao" style="text-decoration:none;">
+            <span class="card__category">Regeneração</span>
+            <h3 class="card__title">GHK-Cu</h3>
+            <div class="card__variants"><span class="card__variant-pill">50mg</span><span class="card__variant-pill">100mg</span></div>
+            <p class="card__text">Peptídeo de cobre com estudos em regeneração tecidual.</p>
+            <span class="card__price"><span class="card__price-label">A partir de </span>R$ 290,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=klow" class="card card--product" data-category="regeneracao" style="text-decoration:none;">
+            <span class="card__category">Regeneração</span>
+            <h3 class="card__title">KLOW</h3>
+            <div class="card__variants"><span class="card__variant-pill">80mg</span></div>
+            <p class="card__text">Blend: BPC-157 + TB-500 + GHK-Cu + KPV.</p>
+            <span class="card__price">R$ 990,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <!-- GH / Performance -->
+          <a href="produto.html?id=ipamorelin-cjc1295" class="card card--product" data-category="gh" style="text-decoration:none;">
+            <span class="card__category">GH / Performance</span>
+            <h3 class="card__title">Ipamorelin 5mg + CJC-1295 s/ DAC 5mg</h3>
+            <div class="card__variants"><span class="card__variant-pill">10mg</span></div>
+            <p class="card__text">Combinação peptídica para estímulo do eixo GH.</p>
+            <span class="card__price">R$ 480,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=hexarelin" class="card card--product" data-category="gh" style="text-decoration:none;">
+            <span class="card__category">GH / Performance</span>
+            <h3 class="card__title">Hexarelin</h3>
+            <div class="card__variants"><span class="card__variant-pill">5mg</span></div>
+            <p class="card__text">Secretagogo de GH com atuação em receptores de grelina.</p>
+            <span class="card__price">R$ 520,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=tesamorelin" class="card card--product" data-category="gh" style="text-decoration:none;">
+            <span class="card__category">GH / Performance</span>
+            <h3 class="card__title">Tesamorelin</h3>
+            <div class="card__variants"><span class="card__variant-pill">10mg</span><span class="card__variant-pill">20mg</span></div>
+            <p class="card__text">Análogo de GHRH com estudos clínicos publicados.</p>
+            <span class="card__price"><span class="card__price-label">A partir de </span>R$ 550,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=cjc1295-sem-dac" class="card card--product" data-category="gh" style="text-decoration:none;">
+            <span class="card__category">GH / Performance</span>
+            <h3 class="card__title">CJC-1295 sem DAC</h3>
+            <div class="card__variants"><span class="card__variant-pill">10mg</span></div>
+            <p class="card__text">Análogo de GHRH de meia-vida curta (Mod GRF 1-29).</p>
+            <span class="card__price">R$ 500,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=ghrp-6" class="card card--product" data-category="gh" style="text-decoration:none;">
+            <span class="card__category">GH / Performance</span>
+            <h3 class="card__title">GHRP-6</h3>
+            <div class="card__variants"><span class="card__variant-pill">10mg</span></div>
+            <p class="card__text">Peptídeo liberador de GH via receptores de secretagogos.</p>
+            <span class="card__price">R$ 390,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <!-- Neuro / Foco / Sono -->
+          <a href="produto.html?id=semax" class="card card--product" data-category="neuro" style="text-decoration:none;">
+            <span class="card__category">Neuro / Foco</span>
+            <h3 class="card__title">Semax</h3>
+            <div class="card__variants"><span class="card__variant-pill">10mg</span></div>
+            <p class="card__text">Neuropeptídeo com estudos em função cognitiva e neuroproteção.</p>
+            <span class="card__price">R$ 420,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=selank" class="card card--product" data-category="neuro" style="text-decoration:none;">
+            <span class="card__category">Neuro / Foco</span>
+            <h3 class="card__title">Selank</h3>
+            <div class="card__variants"><span class="card__variant-pill">10mg</span></div>
+            <p class="card__text">Peptídeo associado à regulação de ansiedade e neurotransmissores.</p>
+            <span class="card__price">R$ 440,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+          <a href="produto.html?id=dsip" class="card card--product" data-category="neuro" style="text-decoration:none;">
+            <span class="card__category">Neuro / Foco</span>
+            <h3 class="card__title">DSIP</h3>
+            <div class="card__variants"><span class="card__variant-pill">5mg</span></div>
+            <p class="card__text">Peptídeo associado à regulação do ciclo de sono e ritmo circadiano.</p>
+            <span class="card__price">R$ 300,00</span>
+            <div class="card__action"><span class="btn btn--outline-primary btn--sm">Comprar</span></div>
+          </a>
+
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+          <p>As informações apresentadas neste catálogo possuem caráter exclusivamente informativo e institucional. Nenhum conteúdo aqui presente constitui recomendação de uso, prescrição médica ou promessa de resultado. Consulte sempre um profissional de saúde qualificado.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--alt cta-section">
+      <div class="container">
+        <h2 class="cta-section__title">Dúvidas Sobre Algum Produto?</h2>
+        <p class="cta-section__text">Fale com nossa equipe para informações detalhadas e atendimento personalizado.</p>
+        <a href="contato.html" class="btn btn--primary btn--lg">Fale Conosco</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Voltar ao topo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/5511920051510" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__brand-name">
+            <img src="assets/logo.svg" alt="Canada Pept">
+          </span>
+          <p class="footer__brand-desc">Marca premium especializada em peptídeos e compostos bioquímicos. Ciência, qualidade e atendimento profissional.</p>
+        </div>
+        <div>
+          <h4 class="footer__column-title">Navegação</h4>
+          <a href="index.html" class="footer__link">Início</a>
+          <a href="catalogo.html" class="footer__link">Catálogo</a>
+          <a href="sobre.html" class="footer__link">Sobre</a>
+          <a href="contato.html" class="footer__link">Contato</a>
+        </div>
+        <div>
+          <h4 class="footer__column-title">Categorias</h4>
+          <a href="catalogo.html" class="footer__link">Controle de Peso</a>
+          <a href="catalogo.html" class="footer__link">Metabolismo</a>
+          <a href="catalogo.html" class="footer__link">Regeneração</a>
+          <a href="catalogo.html" class="footer__link">GH / Performance</a>
+          <a href="catalogo.html" class="footer__link">Neuro / Foco</a>
+        </div>
+        <div>
+          <h4 class="footer__column-title">Contato</h4>
+          <a href="https://wa.me/5511920051510" class="footer__link" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:contato@canadapept.com" class="footer__link">contato@canadapept.com</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__disclaimer">Conteúdo de caráter exclusivamente informativo e institucional. Este site não substitui orientação de profissionais de saúde. Consulte sempre um profissional qualificado. Nenhuma informação aqui apresentada constitui recomendação de uso, prescrição ou promessa de resultado.</p>
+        <p class="footer__copyright">&copy; 2026 Canada Pept. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

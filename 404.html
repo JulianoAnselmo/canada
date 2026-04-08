@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página não encontrada — Canada Pept</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo">
+        <img src="assets/logo.svg" alt="Canada Pept">
+      </a>
+      <nav class="header__nav">
+        <a href="index.html" class="header__nav-link">Início</a>
+        <a href="catalogo.html" class="header__nav-link">Catálogo</a>
+        <a href="sobre.html" class="header__nav-link">Sobre</a>
+        <a href="contato.html" class="header__nav-link">Contato</a>
+      </nav>
+      <div class="header__actions">
+        <a href="carrinho.html" class="header__cart" aria-label="Carrinho">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.66-7.43H5.12"/></svg>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="contato.html" class="btn btn--primary btn--sm">Fale Conosco</a>
+        <button class="header__menu-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main" style="display:flex;align-items:center;justify-content:center;min-height:calc(100vh - var(--header-height) - 200px);">
+    <div class="container" style="text-align:center;padding:var(--space-5xl) 0;">
+      <span class="label label--primary" style="font-size:var(--text-5xl);letter-spacing:-0.02em;">404</span>
+      <h1 style="margin-top:var(--space-lg);font-size:var(--text-3xl);">Página não encontrada</h1>
+      <p style="color:var(--color-gray-600);margin:var(--space-md) auto var(--space-2xl);max-width:420px;">O endereço que você tentou acessar não existe ou foi removido. Verifique a URL ou navegue pelo site.</p>
+      <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;">
+        <a href="index.html" class="btn btn--primary btn--lg">Ir para o Início</a>
+        <a href="catalogo.html" class="btn btn--secondary btn--lg">Ver Catálogo</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Voltar ao topo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

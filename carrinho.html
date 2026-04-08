@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style">
+  <title>Carrinho — Canada Pept</title>
+  <meta name="description" content="Seu carrinho de compras na Canada Pept.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo">
+        <img src="assets/logo.svg" alt="Canada Pept">
+      </a>
+      <nav class="header__nav">
+        <a href="index.html" class="header__nav-link">Início</a>
+        <a href="catalogo.html" class="header__nav-link">Catálogo</a>
+        <a href="sobre.html" class="header__nav-link">Sobre</a>
+        <a href="contato.html" class="header__nav-link">Contato</a>
+      </nav>
+      <div class="header__actions">
+        <a href="carrinho.html" class="header__cart" aria-label="Carrinho">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.66-7.43H5.12"/></svg>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="contato.html" class="btn btn--primary btn--sm">Fale Conosco</a>
+        <button class="header__menu-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav">
+    <a href="index.html" class="mobile-nav__link">Início</a>
+    <a href="catalogo.html" class="mobile-nav__link">Catálogo</a>
+    <a href="sobre.html" class="mobile-nav__link">Sobre</a>
+    <a href="contato.html" class="mobile-nav__link">Contato</a>
+    <a href="carrinho.html" class="mobile-nav__link">Carrinho</a>
+  </div>
+
+  <main class="main">
+
+    <div class="page-header">
+      <div class="container">
+        <span class="label label--primary">Pedido</span>
+        <h1 class="page-header__title">Seu Carrinho</h1>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+
+        <!-- Empty state -->
+        <div class="cart-empty" id="cart-empty" style="display:none;">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--color-gray-300)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.66-7.43H5.12"/></svg>
+          <h3 style="margin-top: var(--space-lg); color: var(--color-gray-600);">Seu carrinho está vazio</h3>
+          <p style="color: var(--color-gray-400); margin: var(--space-sm) 0 var(--space-xl);">Explore nosso catálogo e adicione produtos ao carrinho.</p>
+          <a href="catalogo.html" class="btn btn--primary">Explorar Catálogo</a>
+        </div>
+
+        <!-- Cart content -->
+        <div class="cart-layout" id="cart-layout" style="display:none;">
+          <div class="cart-items" id="cart-items">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="cart-sidebar">
+            <div class="cart-sidebar__card">
+              <h3 class="cart-sidebar__title">Resumo do Pedido</h3>
+              <div class="cart-sidebar__rows" id="cart-summary-rows">
+                <!-- Rendered by JS -->
+              </div>
+              <div class="cart-sidebar__total">
+                <span>Total</span>
+                <span id="cart-total">R$ 0,00</span>
+              </div>
+              <a href="#" class="btn btn--primary btn--lg" id="cart-whatsapp-btn" target="_blank" rel="noopener" style="width:100%; margin-top: var(--space-lg);">
+                <svg class="btn__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                Enviar Pedido via WhatsApp
+              </a>
+              <p style="font-size: var(--text-xs); color: var(--color-gray-400); text-align: center; margin-top: var(--space-md);">Você será direcionado ao WhatsApp com o pedido completo.</p>
+            </div>
+            <button class="cart-clear-btn" id="cart-clear-btn">Limpar carrinho</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Voltar ao topo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/5511920051510" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__brand-name">
+            <img src="assets/logo.svg" alt="Canada Pept">
+          </span>
+          <p class="footer__brand-desc">Marca premium especializada em peptídeos e compostos bioquímicos.</p>
+        </div>
+        <div>
+          <h4 class="footer__column-title">Navegação</h4>
+          <a href="index.html" class="footer__link">Início</a>
+          <a href="catalogo.html" class="footer__link">Catálogo</a>
+          <a href="sobre.html" class="footer__link">Sobre</a>
+          <a href="contato.html" class="footer__link">Contato</a>
+        </div>
+        <div>
+          <h4 class="footer__column-title">Categorias</h4>
+          <a href="catalogo.html" class="footer__link">Controle de Peso</a>
+          <a href="catalogo.html" class="footer__link">Metabolismo</a>
+          <a href="catalogo.html" class="footer__link">Regeneração</a>
+          <a href="catalogo.html" class="footer__link">GH / Performance</a>
+          <a href="catalogo.html" class="footer__link">Neuro / Foco</a>
+        </div>
+        <div>
+          <h4 class="footer__column-title">Contato</h4>
+          <a href="https://wa.me/5511920051510" class="footer__link" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:contato@canadapept.com" class="footer__link">contato@canadapept.com</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__disclaimer">Conteúdo de caráter exclusivamente informativo e institucional. Este site não substitui orientação de profissionais de saúde.</p>
+        <p class="footer__copyright">&copy; 2026 Canada Pept. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const emptyEl = document.getElementById('cart-empty');
+      const layoutEl = document.getElementById('cart-layout');
+      const itemsEl = document.getElementById('cart-items');
+      const summaryEl = document.getElementById('cart-summary-rows');
+      const totalEl = document.getElementById('cart-total');
+      const whatsappBtn = document.getElementById('cart-whatsapp-btn');
+      const clearBtn = document.getElementById('cart-clear-btn');
+
+      function render() {
+        const items = Cart.getItems();
+
+        if (items.length === 0) {
+          emptyEl.style.display = 'block';
+          layoutEl.style.display = 'none';
+          return;
+        }
+
+        emptyEl.style.display = 'none';
+        layoutEl.style.display = 'grid';
+
+        // Items
+        itemsEl.innerHTML = items.map((item, i) => `
+          <div class="cart-item">
+            <div class="cart-item__info">
+              <a href="produto.html?id=${item.productId}" class="cart-item__name">${item.name}</a>
+              <span class="cart-item__mg">${item.mg}mg</span>
+            </div>
+            <div class="cart-item__controls">
+              <div class="quantity-selector quantity-selector--sm">
+                <button class="quantity-selector__btn" data-action="minus" data-index="${i}" type="button">-</button>
+                <input class="quantity-selector__input" value="${item.qty}" readonly>
+                <button class="quantity-selector__btn" data-action="plus" data-index="${i}" type="button">+</button>
+              </div>
+            </div>
+            <div class="cart-item__price">
+              <span class="cart-item__unit">R$ ${Cart.formatPrice(item.price)} /un</span>
+              <span class="cart-item__subtotal">R$ ${Cart.formatPrice(item.price * item.qty)}</span>
+            </div>
+            <button class="cart-item__remove" data-index="${i}" aria-label="Remover">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        `).join('');
+
+        // Summary
+        summaryEl.innerHTML = items.map(item => `
+          <div class="cart-sidebar__row">
+            <span>${item.name} ${item.mg}mg x${item.qty}</span>
+            <span>R$ ${Cart.formatPrice(item.price * item.qty)}</span>
+          </div>
+        `).join('');
+
+        totalEl.textContent = `R$ ${Cart.formatPrice(Cart.getTotal())}`;
+        whatsappBtn.href = Cart.getWhatsAppURL();
+
+        // Bind events
+        itemsEl.querySelectorAll('[data-action]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.index);
+            const items = Cart.getItems();
+            const newQty = btn.dataset.action === 'plus' ? items[idx].qty + 1 : items[idx].qty - 1;
+            Cart.updateQty(idx, newQty);
+            render();
+          });
+        });
+
+        itemsEl.querySelectorAll('.cart-item__remove').forEach(btn => {
+          btn.addEventListener('click', () => {
+            Cart.remove(parseInt(btn.dataset.index));
+            render();
+          });
+        });
+      }
+
+      clearBtn.addEventListener('click', () => {
+        Cart.clear();
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>
